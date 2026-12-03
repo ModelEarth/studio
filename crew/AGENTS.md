@@ -41,6 +41,7 @@ Env files stay outside the repo. `automation/paths.yaml` (not committed, created
 
 - `crew_env_file:` the crew settings (see `crew/.env.example`), including
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for deploys
+- `backend_env_file:` the ArtCraft API's local settings (see `crew/.env.backend.example`)
 - `cloudflare_env_file:` optional, another env file to take those two Cloudflare keys from,
   such as the one CloudRoot uses for cloud.model.earth
 
@@ -91,17 +92,19 @@ The marketing website (Next.js, port 3000) starts only when requested, with
 
 ### Artcraft Backend 12345
 
-Starts storyteller-web from ../artcraft-services, where it is built and its local secrets file
-lives. Its local services must be running first:
+Starts storyteller-web from the studio folder. Its local services must be running first:
 
 - MySQL 8.4 (3306) and Redis (6379): `brew services start mysql@8.4` and `brew services start redis`
 - Elasticsearch 8.19.25 (9200): `~/opt/elasticsearch-8.19.25/bin/elasticsearch -d -p ~/opt/elasticsearch-8.19.25/es.pid`
 - SeaweedFS S3 storage (8333, plus 9333, 9340, 18888 and 12535): `nohup ~/opt/seaweedfs/start.sh > ~/opt/seaweedfs/weed.log 2>&1 &`
 
-Then in the ../artcraft-services folder, run:
+Then in the studio/crew folder, run:
 
-SQLX_OFFLINE=true cargo run -p storyteller-web
+node scripts/backend.mjs
 
-Local keys and bucket settings are in its gitignored
-crates/service/web/storyteller_web/config/storyteller-web.development-secrets.env.
+Its keys and bucket settings are in the env file at `backend_env_file:` in
+`automation/paths.yaml`, outside the repo (see `crew/.env.backend.example`). Don't look for or
+keep them in the studio folder. `node scripts/backend.mjs --check` lists settings that are unset, by
+name only. To set or change the path, run `node scripts/backend.mjs --env-file <path>` once.
+The first run compiles the server, which takes several minutes.
 Database migrations: `diesel migration run` (diesel is in ~/.cargo/bin).

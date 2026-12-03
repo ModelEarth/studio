@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/crew.mjs dev",
+    "backend": "node scripts/backend.mjs",
     "build": "node scripts/crew.mjs site --build-webapp",
     "site": "node scripts/crew.mjs site",
     "check": "node scripts/crew.mjs check",

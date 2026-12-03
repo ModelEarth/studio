@@ -17,6 +17,7 @@ run locally on http://localhost:4201. The one Worker serves the whole site:
 | `/profile/`       | ModelEarth `profile`, from the `crew/profile` submodule                 |
 | `/project/`       | ModelEarth `project`, from the `crew/project` submodule                 |
 | `/realitystream/` | ModelEarth `realitystream`, from the `crew/realitystream` submodule     |
+| `/support/site/`  | Site config that localsite reads, from studio's `support/site` folder   |
 | everything else   | The ArtCraft webapp (Vite on 4202 locally, the built app when deployed) |
 
 Crew uses its own Stripe account, separate from the ArtCraft account in storyteller-web, set by
@@ -190,7 +191,7 @@ The Worker adds these to pages without changing the webapp's or the hub's files
 (`crew/src/site.ts`, and `crew/src/html.ts` for the crew pages):
 
 - localsite's stylesheet and script, `/localsite/css/base.css` and
-  `/localsite/js/localsite.js?showheader=true&showsearch=true`, unless the page already loads
+  `/localsite/js/localsite.js?showheader=true&showsearch=false`, unless the page already loads
   them (the hub's pages do).
 - On webapp pages, `crew/css/studio.css` (served at `/crew/css/studio.css`) and short
   scripts that fit the webapp below localsite's header and switch it to light colors while

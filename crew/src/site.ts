@@ -1,9 +1,10 @@
 import { basePath, Env, isLocalhost } from "./env";
 import siteFolders from "../site-folders.json";
 
-// Submodules served as static files at the site root (/engine/, /projects/, ...),
-// copied or linked into crew/site by scripts/crew.mjs.
-const STATIC_FOLDERS = siteFolders.map((folder) => `/${folder}`);
+// Submodules served as static files at the site root (/engine/, /projects/, ...), and the
+// site config localsite reads (/support/site/config.yaml), copied or linked into crew/site
+// by scripts/crew.mjs.
+const STATIC_FOLDERS = [...siteFolders, "support/site"].map((folder) => `/${folder}`);
 
 // Webapp pages that need an ArtCraft account: sign-in and sign-up, and the pages behind
 // the webapp's RequireAuth. The home page, create- pages, pricing and welcome stay here.
@@ -11,7 +12,7 @@ const ACCOUNT_PATHS = /^\/(login|signup|set-password|forgot-password|video-edito
 
 // Added to every page that doesn't already load them. Crew pages have them in html.ts.
 export const LOCALSITE_CSS = `<link type="text/css" rel="stylesheet" href="/localsite/css/base.css" id="/localsite/css/base.css" />`;
-export const LOCALSITE_JS = `<script type="text/javascript" src="/localsite/js/localsite.js?showheader=true&showsearch=true"></script>`;
+export const LOCALSITE_JS = `<script type="text/javascript" src="/localsite/js/localsite.js?showheader=true&showsearch=false"></script>`;
 
 /**
  * Everything outside /crew: the projects hub and localsite as static files, and the

@@ -28,6 +28,7 @@ https://studio.model.earth:
 | `/profile/`       | ModelEarth `profile` (`crew/profile` submodule)                          |
 | `/project/`       | ModelEarth `project` (`crew/project` submodule)                          |
 | `/realitystream/` | ModelEarth `realitystream` (`crew/realitystream` submodule)              |
+| `/support/site/`  | Site config that localsite reads (`support/site` in studio)              |
 | everything else   | The ArtCraft webapp                                                      |
 
 Locally the Worker forwards webapp paths to the webapp's Vite dev server on 4202.

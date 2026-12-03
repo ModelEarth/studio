@@ -24,8 +24,15 @@ const DEV_SITE_DIR = join(CREW_DIR, ".wrangler/dev-site");
 // Submodules served at the site root (/engine/, /projects/, ...), listed in
 // site-folders.json, which the Worker reads too.
 const SUBMODULES = JSON.parse(readFileSync(join(CREW_DIR, "site-folders.json"), "utf8"));
+// The site config localsite reads (sites for its #modelsite menu, sign-in, ...), from studio's
+// support/site folder, as cloudroot and other webroots serve it.
+const SITE_CONFIG_FOLDER = "../support/site";
 // Served path in the site -> folder in crew.
-const SITE_FOLDERS = { ...Object.fromEntries(SUBMODULES.map((folder) => [folder, folder])), "crew/css": "css" };
+const SITE_FOLDERS = {
+  ...Object.fromEntries(SUBMODULES.map((folder) => [folder, folder])),
+  "crew/css": "css",
+  ...(existsSync(join(CREW_DIR, SITE_CONFIG_FOLDER)) ? { "support/site": SITE_CONFIG_FOLDER } : {}),
+};
 // What the site leaves out, as .assetsignore in the site folder.
 const ASSETS_IGNORE = join(CREW_DIR, "site.assetsignore");
 const WEBAPP_DEV_ORIGIN = `http://127.0.0.1:${process.env.WEBAPP_DEV_PORT || 4202}`;
@@ -169,7 +176,7 @@ function site(buildWebapp) {
   for (const [served, folder] of Object.entries(SITE_FOLDERS)) {
     cpSync(join(CREW_DIR, folder), join(SITE_DIR, served), {
       recursive: true,
-      filter: (source) => !/(^|\/)(\.[^/]+|node_modules)(\/|$)/.test(relative(CREW_DIR, source)),
+      filter: (source) => !/(^|\/)(\.[^/]+|node_modules)(\/|$)/.test(relative(join(CREW_DIR, folder), source)),
     });
   }
   // The webapp's catch-all "/* /index.html 200" would also catch the hub, and the

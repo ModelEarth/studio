@@ -52,9 +52,9 @@ machine's `paths.yaml` can differ.
 - **"pull"** or **"pull all"**: pull studio and every initialized submodule (listed in root `.gitmodules`: the ModelEarth repos in `crew/`).
 - **"pull [name]"**: pull only that repo.
 
-`git pull` pulls studio from `origin` (ModelEarth/studio). It doesn't merge `upstream` (storytold/artcraft-services); do that only when asked.
+The script's first line, `git pull --ff-only`, pulls studio from `origin` (ModelEarth/studio). It doesn't merge `upstream` (storytold/artcraft-services); do that only when asked.
 
-`git pull` in studio updates the submodule commits studio records, but not the files checked out in each submodule. Update each submodule separately on its default branch (origin's HEAD on GitHub, usually `main`). Run from the studio folder; the loop uses `bash -c` since zsh doesn't split unquoted variables:
+That updates the submodule commits studio records, but not the files checked out in each submodule, so the loop after it updates each submodule separately on its default branch (origin's HEAD on GitHub, usually `main`). Run from the studio folder; the loop uses `bash -c` since zsh doesn't split unquoted variables:
 
 ```bash
 git pull --ff-only

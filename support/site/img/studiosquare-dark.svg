@@ -12,23 +12,23 @@
       <feComposite in="rough" in2="streaks" operator="in"/>
     </filter>
   </defs>
-  <g transform="translate(2.1 2.1) scale(0.9)"><g fill="none" stroke="#6b9ceb" stroke-linecap="round">
-    <g filter="url(#paint)" stroke="#6b9ceb" stroke-width="5">
-      <path d="M16 16.1L20.65 16"/>
-      <path d="M26.65 16L35 16.1" opacity="0.8"/>
-      <path d="M7 25.5L16.35 25.6" opacity="0.8"/>
-      <path d="M22.35 25.6L27 25.5"/>
+  <g transform="translate(2.1 2.1) scale(0.9)"><g fill="none" stroke="#6b7280" stroke-linecap="round">
+    <g filter="url(#paint)" stroke-width="4.55">
+      <path d="M16.38 16.53L20.67 16.43"/>
+      <path d="M26.23 16.43L33.8 16.53" opacity="0.8"/>
+      <path d="M8.5 25.08L16.77 25.18" opacity="0.8"/>
+      <path d="M22.33 25.18L26.62 25.08"/>
     </g>
     <g filter="url(#frame)">
-      <path d="M3.5 7.4C14 6.1 26 5.5 38.4 6.3" stroke-width="6"/>
-      <path d="M35.6 3.8C36.6 15 36.3 26 35.5 38.2" stroke-width="5.6"/>
-      <path d="M38.2 35.8C26 36.7 15 36.3 3.8 35.1" stroke-width="6.2"/>
-      <path d="M6.3 38C5.4 26 5.7 15 6.8 4.2" stroke-width="5.4"/>
-      <g fill="#6b9ceb" stroke="none">
-        <path d="M8.8 8.8H13.3A4.5 4.5 0 0 0 8.8 13.3Z"/>
-        <path d="M8.8 23.3H13.3A4.5 4.5 0 0 1 8.8 18.8Z"/>
-        <path d="M34.2 18.3H29.7A4.5 4.5 0 0 1 34.2 22.8Z"/>
-        <path d="M34.2 32.8H29.7A4.5 4.5 0 0 0 34.2 28.3Z"/>
+      <path d="M3.5 7.9C14 6.6 26 6 38.4 6.8" stroke-width="7"/>
+      <path d="M35.1 3.8C36.1 15 35.8 26 35 38.2" stroke-width="6.6"/>
+      <path d="M38.2 35.3C26 36.2 15 35.8 3.8 34.6" stroke-width="7.2"/>
+      <path d="M6.8 38C5.9 26 6.2 15 7.3 4.2" stroke-width="6.4"/>
+      <g fill="#6b7280" stroke="none">
+        <path d="M9.8 9.8H13.9A4.1 4.1 0 0 0 9.8 13.9Z"/>
+        <path d="M9.8 23H13.9A4.1 4.1 0 0 1 9.8 18.9Z"/>
+        <path d="M33.2 18.6H29.1A4.1 4.1 0 0 1 33.2 22.7Z"/>
+        <path d="M33.2 31.8H29.1A4.1 4.1 0 0 0 33.2 27.7Z"/>
       </g>
     </g>
   </g></g>

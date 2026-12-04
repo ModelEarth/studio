@@ -29,7 +29,7 @@ sites:
     base_url: "https://studio.model.earth"
     domain_contains: "studio.model.earth, studio.localhost"
     logo: "/support/site/img/studiosquare.svg"
-    # A painted square in ArtCraft's accent blue whose windows leave an open S inside; logo_dark has light lettering, for dark mode (localsite/js/navigation.js)
+    # A painted grey square whose windows leave an open S inside; logo_dark has light lettering, for dark mode (localsite/js/navigation.js)
     logo_dark: "/support/site/img/studiosquare-dark.svg"
     logo_height: "44px"
     favicon: "/support/site/img/studiosquare-icon.svg"

@@ -3,10 +3,9 @@
 ## Where to edit
 
 studio is our copy of artcraft-services (upstream: storytold/artcraft-services). In studio,
-only edit `crew/` (this folder, the studio site's Worker) and the ModelEarth submodules in it
-that the site serves at the root (listed in `crew/site-folders.json`).
+only edit `crew/` (this folder, the studio site's Worker), `automation/`, `support/` and the ModelEarth submodules in it that the site serves at the root (listed in `crew/site-folders.json`).
 
-Leave the rest of studio unchanged, including `automation/`, `support/`, the Rust backend,
+Leave the rest of studio unchanged, including the Rust backend,
 the frontend, `script/` and the root config, so upstream changes merge cleanly. Read them as
 needed (the webapp's styles, `automation/paths.yaml`), but make changes for the site in
 `crew/` instead, such as webapp styles in `crew/css/studio.css` and page scripts in
@@ -47,6 +46,45 @@ Env files stay outside the repo. `automation/paths.yaml` (not committed, created
 
 Name only these keys in docs and code, never the folders they point to, since each
 machine's `paths.yaml` can differ.
+
+## Pull
+
+- **"pull"** or **"pull all"**: pull studio and every initialized submodule (listed in root `.gitmodules`: the ModelEarth repos in `crew/`).
+- **"pull [name]"**: pull only that repo.
+
+`git pull` pulls studio from `origin` (ModelEarth/studio). It doesn't merge `upstream` (storytold/artcraft-services); do that only when asked.
+
+`git pull` in studio updates the submodule commits studio records, but not the files checked out in each submodule. Update each submodule separately on its default branch (origin's HEAD on GitHub, usually `main`). Run from the studio folder; the loop uses `bash -c` since zsh doesn't split unquoted variables:
+
+```bash
+git pull --ff-only
+bash -c '
+for p in $(git config -f .gitmodules --get-regexp "^submodule\..*\.path$" | awk "{print \$2}"); do
+  [ -e "$p/.git" ] || { echo "$p: not initialized"; continue; }
+  [ -z "$(git -C "$p" status --porcelain)" ] || { echo "$p: uncommitted changes, skipped"; continue; }
+  start=$(git -C "$p" rev-parse --short HEAD)
+  git -C "$p" fetch -q origin || { echo "$p: fetch failed"; continue; }
+  git -C "$p" remote set-head origin -a >/dev/null 2>&1
+  def=$(git -C "$p" symbolic-ref --short -q refs/remotes/origin/HEAD); def=${def#origin/}; def=${def:-main}
+  branch=$(git -C "$p" symbolic-ref --short -q HEAD)
+  if [ -z "$branch" ]; then
+    git -C "$p" merge-base --is-ancestor HEAD origin/$def || { echo "$p: detached HEAD has commits not on origin/$def, skipped"; continue; }
+    git -C "$p" checkout -q $def
+  elif [ "$branch" != "$def" ]; then
+    echo "$p: on branch $branch, skipped"; continue
+  fi
+  git -C "$p" merge --ff-only -q origin/$def || { echo "$p: cannot fast-forward"; continue; }
+  end=$(git -C "$p" rev-parse --short HEAD)
+  [ "$start" != "$end" ] && echo "$p: $start -> $end ($(git -C "$p" rev-list --count $start..$end) commits)"
+done
+true'
+git status --short
+```
+
+- Report each submodule that moved, using the commit checked out before the pull and the one after, as the script prints. Don't compare the local branch before and after: it's often older than the detached commit that was checked out.
+- Report anything skipped or failed, and ask before resolving it. For a skipped detached HEAD or a failed fast-forward, merge rather than reset, so no local commits are lost.
+- Afterwards, `git status` shows ` M crew/<submodule>` for each submodule now newer than the commit studio records. Don't commit those pointer updates unless asked.
+- **Repository not found** on a fetch or pull usually means the wrong `gh` account is active. Run `gh auth status`, switch with `gh auth switch --user <account>` to the account for that repo's owner (ModelEarth for studio and its submodules), and retry.
 
 ## Deploy
 

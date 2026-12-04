@@ -5,7 +5,7 @@
 // node claude-deploy.mjs [options]               deploy: start a session that builds and runs the backend
 // node claude-deploy.mjs --resume [session_id] --message "..."   send a follow-up to a deploy session
 //
-// Options: --branch <name> (default main), --commit <sha>, --repo <github url>, --budget <USD> (default 15)
+// Options: --branch <name> (default main), --commit <sha>, --repo <github url>, --budget <USD> (default 5)
 //
 // Keys come from the env files named in paths.yaml, never from the repo:
 // ANTHROPIC_API_KEY from anthropic_env_file:, crew_env_file: or cloudflare_env_file: (first one set),
@@ -26,7 +26,7 @@ const RUNS_DIR = join(AUTOMATION_DIR, "claude-runs");
 const DEFAULT_REPO = "https://github.com/ModelEarth/studio";
 const MOUNT_PATH = "/workspace/studio";
 const MODEL = { id: "claude-opus-5-5", effort: "high" };
-const DEFAULT_BUDGET_USD = 15;
+const DEFAULT_BUDGET_USD = 5;
 const MAX_ITERATIONS = 3;
 const KEY_SOURCES = {
   ANTHROPIC_API_KEY: ["anthropic_env_file", "crew_env_file", "cloudflare_env_file"],

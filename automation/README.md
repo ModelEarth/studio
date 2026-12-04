@@ -41,7 +41,7 @@ npm run claude:deploy
 | `npm run claude:setup`                                    | Creates the environment and agent, or updates them when their definitions change |
 | `npm run claude:deploy`                                   | Starts a deploy session for `main` and streams it (runs setup first)             |
 | `node claude-deploy.mjs --branch <name>`                  | Deploys another branch (`--commit <sha>` for one commit)                         |
-| `node claude-deploy.mjs --budget 25`                      | Spend cap for the session in USD (default 15); it pauses at the cap              |
+| `node claude-deploy.mjs --budget 10`                      | Spend cap for the session in USD (default 5); it pauses at the cap               |
 | `node claude-deploy.mjs --resume [id] --message "..."`    | Sends a follow-up to the last (or given) deploy session                          |
 
 Keys, by name, from the env files in `paths.yaml` (first file that sets the key wins):
@@ -69,6 +69,7 @@ What to know before relying on it:
   deploy starts from a fresh clone.
 - Managed Agents is a beta API. A session bills Claude Opus 5.5 tokens plus container runtime,
   and its history stays in the Console until deleted. A release build of the workspace takes
-  a while, so the first deploy may use most of the default budget.
+  a while, so the first deploy may reach the $5 default cap; it then pauses with its work saved,
+  and raising the cap in the Console lets it finish. Cost estimates are in `crew/host.md`.
 - Change what the agent does by editing the files in `claude-deploy/`. The next run updates the
   agent to a new version; sessions already running keep the old one.

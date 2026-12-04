@@ -117,7 +117,7 @@ The crew env file can hold several apps. Give each a name in its keys, and list 
 | `GITHUB_<NAME>_CLIENT_ID`     | The app's client ID                              |
 | `GITHUB_<NAME>_CLIENT_SECRET` | A client secret generated for the app            |
 
-For example `GITHUB_EARTH_1_*` for `studio.model.earth` (named "Model.Earth Studio"),
+For example `GITHUB_COMMONS_1_*` for `studio.model.earth` (named "Model.Earth Studio"),
 `GITHUB_CREW_1_*` for `crew.dreamstudio.com` and `GITHUB_LOCAL_1_*` for `localhost:4201`
 (callback `http://localhost:4201/crew/auth/callback`). Each request uses the app named for its
 host, and hosts without one use `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.

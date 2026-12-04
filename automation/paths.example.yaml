@@ -5,3 +5,7 @@
 
 # Crew deployment settings (see crew/.env.example).
 crew_env_file: ../../external/crew.env
+
+# Optional: env file with ANTHROPIC_API_KEY (and ANTHROPIC_WORKSPACE_ID) for claude-deploy.mjs.
+# Without it, the key is read from crew_env_file: or cloudflare_env_file:.
+# anthropic_env_file:

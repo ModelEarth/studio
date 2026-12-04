@@ -1,0 +1,14 @@
+{
+  "name": "studio-automation",
+  "private": true,
+  "type": "module",
+  "description": "Local helper scripts for the studio site",
+  "scripts": {
+    "claude:check": "node claude-deploy.mjs --check",
+    "claude:setup": "node claude-deploy.mjs --setup",
+    "claude:deploy": "node claude-deploy.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.11.0"
+  }
+}

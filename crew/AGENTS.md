@@ -95,6 +95,15 @@ and attaches the custom domain. `npm run check` is read-only and lists what a de
 A deploy publishes the live site, so confirm with the user before running it.
 Details are in `crew/README.md`.
 
+### Rust backend on an Anthropic-hosted container
+
+"Deploy to Claude" or "deploy the backend": from the automation folder, `npm run claude:check`
+(read-only), then `npm run claude:deploy`. It starts a Claude Managed Agents session in a Linux
+container hosted by Anthropic that clones studio from GitHub, builds `storyteller-web` and runs it
+on 12345 inside the container (no public URL). It reads `ANTHROPIC_API_KEY` and `GITHUB_TOKEN`
+from the env files in `automation/paths.yaml`. Each session costs money (capped by `--budget`), so
+confirm with the user before running a deploy. Details are in `automation/README.md`.
+
 ## Start commands
 
 "Start Artcraft", "Start Studio" and "Start Crew" all start the combined site on 4201.

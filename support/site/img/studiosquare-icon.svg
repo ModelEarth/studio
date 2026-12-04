@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" width="42" height="42">
+  <defs>
+    <filter id="frame" filterUnits="userSpaceOnUse" x="0" y="0" width="42" height="42">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" filterUnits="userSpaceOnUse" x="0" y="0" width="42" height="42">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.08 0.9" numOctaves="2" seed="3" result="bristle"/>
+      <feColorMatrix in="bristle" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.35" result="streaks"/>
+      <feComposite in="rough" in2="streaks" operator="in"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="#6b9ceb" stroke-linecap="round">
+    <g filter="url(#paint)" stroke="#6b9ceb" stroke-width="5">
+      <path d="M16 16.1L20.65 16"/>
+      <path d="M26.65 16L35 16.1" opacity="0.8"/>
+      <path d="M7 25.5L16.35 25.6" opacity="0.8"/>
+      <path d="M22.35 25.6L27 25.5"/>
+    </g>
+    <g filter="url(#frame)">
+      <path d="M3.5 7.4C14 6.1 26 5.5 38.4 6.3" stroke-width="6"/>
+      <path d="M35.6 3.8C36.6 15 36.3 26 35.5 38.2" stroke-width="5.6"/>
+      <path d="M38.2 35.8C26 36.7 15 36.3 3.8 35.1" stroke-width="6.2"/>
+      <path d="M6.3 38C5.4 26 5.7 15 6.8 4.2" stroke-width="5.4"/>
+      <g fill="#6b9ceb" stroke="none">
+        <path d="M8.8 8.8H13.3A4.5 4.5 0 0 0 8.8 13.3Z"/>
+        <path d="M8.8 23.3H13.3A4.5 4.5 0 0 1 8.8 18.8Z"/>
+        <path d="M34.2 18.3H29.7A4.5 4.5 0 0 1 34.2 22.8Z"/>
+        <path d="M34.2 32.8H29.7A4.5 4.5 0 0 0 34.2 28.3Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

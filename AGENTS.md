@@ -125,3 +125,7 @@ Organize for top-to-bottom reading. Important things first, details later.
 
   Not: `| Model | Configuration | Credits | Speed | Score |` packed tight
   with varying widths per row.
+
+## Push
+
+- Pushing a submodule includes this webroot's pointer to it: when asked to push (or commit and push) changes in a submodule, commit and push them in the submodule first, then commit and push the updated submodule pointer in this repo, unless asked not to update the webroot. Commit only that pointer, not other pending changes here.

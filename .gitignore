@@ -101,7 +101,3 @@ windows/sqlite/sqlite3.lib
 crates/desktop/src-tauri/*.dll
 windows_dlls/
 
-
-# Claude Code's local settings, launch configs and lock files. Its shared rules are committed.
-.claude/*
-!.claude/rules/
